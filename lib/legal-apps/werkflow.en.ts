@@ -46,6 +46,7 @@ export const werkflowDatenschutzEn: LegalSection[] = [
     ],
     afterList: [
       "We only send account e-mails to your e-mail address: the confirmation upon registration and the link to reset your password (sent via Resend, see section 4.5).",
+      "Sign-in with Google (optional): As an alternative to e-mail and password you can sign in with your Google account. We then receive the e-mail address and name from your Google account, but no access to your Google password (see section 4.7).",
       "Legal basis: Art. 6(1)(b) GDPR (performance of a contract – provision of the user account)",
     ],
   },
@@ -299,6 +300,7 @@ export const werkflowDatenschutzEn: LegalSection[] = [
     ],
     afterList: [
       "Like your notes and customers, appointments are stored on our servers (Supabase, see section 4.1) and, through row-level access rules, are assigned exclusively to your account. They are not passed on to third parties and are not processed by AI services; there is no synchronisation with your device's calendar. In offline mode a local copy of the appointments is also kept on the device (section 3.12). You can change or delete appointments in the app at any time; they are deleted when your account is deleted.",
+      "Appointment reminders: You can set a reminder for an appointment. It is a purely local notification on your device: there is no push server, nothing is transmitted to third parties, and no data leaves your device for this purpose. The title and start time of the appointment appear in the notification (also on the lock screen, depending on your device settings). The app only asks for the notification permission when you set the first reminder; you can revoke it at any time in the system settings. When you sign out, the app deletes all scheduled reminders.",
       "Please enter in the title, location and note only the information you need for your planning, and preferably no unnecessary personal data of your customers.",
       "Legal basis: Art. 6(1)(b) GDPR (provision of the function you use)",
     ],
@@ -379,6 +381,16 @@ export const werkflowDatenschutzEn: LegalSection[] = [
     ],
   },
   {
+    heading: "4.7 Sign-in with Google (optional)",
+    level: 3,
+    paragraphs: [
+      "As an alternative to e-mail and password you can sign in with your Google account. The sign-in runs through the browser of your device; our backend provider Supabase (authentication, see section 4.1) handles it as a processor.",
+      "If you choose this option, Google Ireland Limited / Google LLC learns that you are signing in to WerkFlow. WerkFlow receives your e-mail address and name from your Google account (only the standard scopes openid, email and profile are requested). We do not receive access to your Google password. The consent screen at Google links to the privacy policy and the terms of use on simplynext.de.",
+      "Google is independently responsible for the processing it carries out in connection with your Google account; Google's privacy policy applies: policies.google.com/privacy",
+      "Legal basis: Art. 6(1)(b) GDPR (performance of a contract – provision of the user account)",
+    ],
+  },
+  {
     heading: "5. App Permissions",
     paragraphs: ["The app requests the following system permissions:"],
     table: {
@@ -387,6 +399,8 @@ export const werkflowDatenschutzEn: LegalSection[] = [
         ["Camera", "Taking photos for the AI-supported creation of quotes and cost estimates and for quotes, cost estimates and invoices", "Only when actively using the photo feature"],
         ["Microphone", "Recording voice notes for creating quotes and cost estimates and dictating text", "Only when actively using the voice feature"],
         ["Internet access", "Communication with our servers (Supabase, RevenueCat)", "Required for basic functions"],
+        ["Notifications", "Showing appointment reminders (local on the device, no push server)", "Only when you set a reminder"],
+        ["Start after device restart", "Scheduled appointment reminders are kept after a restart", "Technically necessary for reminders"],
       ],
     },
     afterList: [
@@ -527,7 +541,7 @@ export const werkflowAgbEn: LegalSection[] = [
   {
     heading: "§ 3 Conclusion of Contract, Registration",
     paragraphs: [
-      "(1) Registration with a valid e-mail address and a self-chosen password is required to use the App.",
+      "(1) Registration with a valid e-mail address and a self-chosen password, or alternatively sign-in with a Google account, is required to use the App.",
       "(2) Upon completion of registration, a usage agreement for the free trial version is concluded between the user and the Provider.",
       "(3) A paid subscription is taken out by selecting a plan within the App and confirming the purchase via Google Play Billing. Upon completion of the purchase via Google Play, the subscription contract is concluded between the user and the Provider. The Google Play Terms of Service apply in addition.",
       "(4) The user is obliged to provide truthful information when registering and to update it without delay in the event of a change.",

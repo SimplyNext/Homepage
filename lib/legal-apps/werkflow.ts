@@ -52,6 +52,7 @@ export const werkflowDatenschutz: LegalSection[] = [
     ],
     afterList: [
       "An Ihre E-Mail-Adresse senden wir ausschließlich Konto-E-Mails: die Bestätigung bei der Registrierung und den Link zum Zurücksetzen des Passworts (Versand über Resend, siehe Ziff. 4.5).",
+      "Anmeldung mit Google (optional): Alternativ zu E-Mail und Passwort können Sie sich mit Ihrem Google-Konto anmelden. Wir erhalten dann E-Mail-Adresse und Name aus Ihrem Google-Konto, aber keinen Zugriff auf Ihr Google-Passwort (siehe Ziff. 4.7).",
       "Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung – Bereitstellung des Nutzerkontos)",
     ],
   },
@@ -305,6 +306,7 @@ export const werkflowDatenschutz: LegalSection[] = [
     ],
     afterList: [
       "Die Termine werden wie Ihre Notizen und Kunden auf unseren Servern (Supabase, siehe Ziff. 4.1) gespeichert und sind durch zeilenbasierte Zugriffsregeln ausschließlich Ihrem Konto zugeordnet. Es erfolgt keine Weitergabe an Dritte und keine Verarbeitung durch KI-Dienste; ein Abgleich mit dem Kalender Ihres Geräts findet nicht statt. Im Offline-Modus liegt auch von den Terminen eine lokale Kopie auf dem Gerät (Ziff. 3.12). Sie können Termine jederzeit in der App ändern oder löschen; mit der Löschung Ihres Kontos werden sie gelöscht.",
+      "Termin-Erinnerungen: Für einen Termin können Sie eine Erinnerung einstellen. Sie ist eine rein lokale Benachrichtigung auf Ihrem Gerät: Es gibt keinen Push-Server, nichts wird an Dritte übermittelt, und keine Daten verlassen dafür Ihr Gerät. Titel und Startzeit des Termins erscheinen in der Benachrichtigung (auch auf dem Sperrbildschirm, je nach Ihren Geräteeinstellungen). Die Berechtigung für Benachrichtigungen fragt die App erst, wenn Sie die erste Erinnerung einstellen; Sie können sie jederzeit in den Systemeinstellungen entziehen. Beim Abmelden löscht die App alle geplanten Erinnerungen.",
       "Bitte tragen Sie in Titel, Ort und Notiz nur die Angaben ein, die Sie für Ihre Planung benötigen, und möglichst keine unnötigen personenbezogenen Daten Ihrer Kunden.",
       "Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung der von Ihnen genutzten Funktion)",
     ],
@@ -385,6 +387,16 @@ export const werkflowDatenschutz: LegalSection[] = [
     ],
   },
   {
+    heading: "4.7 Anmeldung mit Google (optional)",
+    level: 3,
+    paragraphs: [
+      "Alternativ zu E-Mail und Passwort können Sie sich mit Ihrem Google-Konto anmelden. Die Anmeldung läuft über den Browser Ihres Geräts; die Abwicklung übernimmt unser Backend-Anbieter Supabase (Authentifizierung, siehe Ziff. 4.1) als Auftragsverarbeiter.",
+      "Wenn Sie diese Option wählen, erfährt Google Ireland Limited / Google LLC, dass Sie sich bei WerkFlow anmelden. WerkFlow erhält aus Ihrem Google-Konto E-Mail-Adresse und Name (angefragt werden nur die Standardbereiche openid, email und profile). Wir erhalten keinen Zugriff auf Ihr Google-Passwort. Auf dem Zustimmungsbildschirm von Google sind die Datenschutzerklärung und die Nutzungsbedingungen von simplynext.de verlinkt.",
+      "Für die Verarbeitung durch Google im Rahmen Ihres Google-Kontos ist Google eigenständig verantwortlich; es gilt die Datenschutzerklärung von Google: policies.google.com/privacy",
+      "Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung – Bereitstellung des Nutzerkontos)",
+    ],
+  },
+  {
     heading: "5. Berechtigungen der App",
     paragraphs: ["Die App fordert folgende Systemberechtigungen an:"],
     table: {
@@ -393,6 +405,8 @@ export const werkflowDatenschutz: LegalSection[] = [
         ["Kamera", "Aufnahme von Fotos für die KI-gestützte Erstellung von Angeboten und Kostenvoranschlägen sowie zu Angeboten, Kostenvoranschlägen und Rechnungen", "Nur bei aktiver Nutzung der Foto-Funktion"],
         ["Mikrofon", "Aufnahme von Sprachnotizen zur Erstellung von Angeboten und Kostenvoranschlägen sowie Diktieren von Texten", "Nur bei aktiver Nutzung der Sprachfunktion"],
         ["Internetzugriff", "Kommunikation mit unseren Servern (Supabase, RevenueCat)", "Erforderlich für Grundfunktionen"],
+        ["Benachrichtigungen", "Anzeige von Termin-Erinnerungen (lokal auf dem Gerät, ohne Push-Server)", "Nur, wenn Sie eine Erinnerung einstellen"],
+        ["Start nach Geräteneustart", "Geplante Termin-Erinnerungen bleiben nach einem Neustart erhalten", "Technisch notwendig für Erinnerungen"],
       ],
     },
     afterList: [
@@ -533,7 +547,7 @@ export const werkflowAgb: LegalSection[] = [
   {
     heading: "§ 3 Vertragsschluss, Registrierung",
     paragraphs: [
-      "(1) Zur Nutzung der App ist eine Registrierung mit gültiger E-Mail-Adresse und selbst gewähltem Passwort erforderlich.",
+      "(1) Zur Nutzung der App ist eine Registrierung mit gültiger E-Mail-Adresse und selbst gewähltem Passwort oder alternativ die Anmeldung mit einem Google-Konto erforderlich.",
       "(2) Mit Abschluss der Registrierung kommt zwischen dem Nutzer und dem Anbieter ein Nutzungsvertrag über die kostenlose Testversion zustande.",
       "(3) Der Abschluss eines kostenpflichtigen Abonnements erfolgt durch Auswahl eines Tarifs innerhalb der App und Bestätigung des Kaufvorgangs über Google Play Billing. Mit Abschluss des Kaufvorgangs über Google Play kommt der Abonnementvertrag zwischen dem Nutzer und dem Anbieter zustande. Es gelten ergänzend die Nutzungsbedingungen von Google Play.",
       "(4) Der Nutzer ist verpflichtet, bei der Registrierung wahrheitsgemäße Angaben zu machen und diese im Falle einer Änderung unverzüglich zu aktualisieren.",
