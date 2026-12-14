@@ -10,20 +10,24 @@ type Status = "idle" | "working" | "done" | "error";
  * Selbstlöschung eines App-Kontos ohne die App.
  *
  * Ablauf: 1. Anmeldung im Browser direkt bei Supabase (das Passwort erreicht
- * unsere Website nie), 2. das Zugriffstoken geht an /api/account-deletion,
- * das die Edge-Function `delete-account` der App aufruft. Token und Passwort
+ * unsere Website dabei nicht), 2. das Zugriffstoken geht an /api/account-deletion,
+ * das die Edge-Function `delete-account` der App aufruft. Nur mit `sendPassword`
+ * geht das Passwort zur Bestätigung mit. Token und Passwort
  * leben nur im Speicher dieser Komponente.
  */
 export default function AccountDeletionForm({
   slug,
   supabaseUrl,
   anonKey,
+  sendPassword,
   confirmText,
   successText,
 }: {
   slug: string;
   supabaseUrl: string;
   anonKey: string;
+  /** Die Lösch-Funktion verlangt das Passwort zur Bestätigung (WerkFlow). */
+  sendPassword?: boolean;
   /** App-eigener Text statt der Standard-Checkbox („Belege gesichert“). */
   confirmText?: string;
   /** App-eigener Text nach der Löschung statt des Abo-Hinweises. */
@@ -72,7 +76,8 @@ export default function AccountDeletionForm({
 
       const del = await fetch(`/api/account-deletion/${slug}`, {
         method: "POST",
-        headers: { Authorization: `Bearer ${token}` },
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify(sendPassword ? { password } : {}),
       });
       if (!del.ok) {
         setError(t("errorGeneric"));

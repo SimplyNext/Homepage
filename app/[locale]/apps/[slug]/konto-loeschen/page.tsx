@@ -55,6 +55,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
         slug={slug}
         supabaseUrl={config.supabaseUrl}
         anonKey={config.anonKey}
+        sendPassword={config.sendPassword}
         confirmText={config.confirm?.[locale === "en" ? "en" : "de"]}
         successText={config.success?.[locale === "en" ? "en" : "de"]}
       />

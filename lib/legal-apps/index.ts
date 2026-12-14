@@ -1,4 +1,6 @@
 import type { LegalSection } from "../legal";
+import { eatsafetyAgb, eatsafetyDatenschutz } from "./eatsafety";
+import { eatsafetyAgbEn, eatsafetyDatenschutzEn } from "./eatsafety.en";
 import { fabulaAgb, fabulaDatenschutz } from "./fabula";
 import { fabulaAgbEn, fabulaDatenschutzEn } from "./fabula.en";
 import { furlyAgb, furlyDatenschutz } from "./furly";
@@ -30,6 +32,14 @@ type Updated = Partial<Record<keyof LegalDocs, { de: string; en: string }>>;
 type AppLegal = { de: LegalDocs; en: LegalDocs; updated?: Updated };
 
 const appLegal: Record<string, AppLegal> = {
+  eatsafety: {
+    de: { datenschutz: eatsafetyDatenschutz, agb: eatsafetyAgb },
+    en: { datenschutz: eatsafetyDatenschutzEn, agb: eatsafetyAgbEn },
+    updated: {
+      datenschutz: { de: "10.12.2026", en: "10 December 2026" },
+      agb: { de: "10.12.2026", en: "10 December 2026" },
+    },
+  },
   nook: {
     de: { datenschutz: nookDatenschutz, agb: nookAgb },
     en: { datenschutz: nookDatenschutzEn, agb: nookAgbEn },

@@ -19,6 +19,11 @@ export type AccountDeletionConfig = {
   supabaseUrl: string;
   anonKey: string;
   mailSubject: string;
+  /** Name der Edge-Function und Body, falls sie von `delete-account` / `{}` abweichen. */
+  deleteFunction?: string;
+  deleteBody?: string;
+  /** true, wenn die Lösch-Funktion der App das Passwort zur Bestätigung verlangt. */
+  sendPassword?: boolean;
   sections: Record<"de" | "en", LegalSection[]>;
   /** Text der Pflicht-Checkbox, falls er vom Standard (Belege gesichert)
    *  abweicht – z. B. für Apps ohne Angebote und Rechnungen. */
@@ -29,6 +34,27 @@ export type AccountDeletionConfig = {
 };
 
 export const accountDeletion: Record<AccountDeletionSlug, AccountDeletionConfig> = {
+  eatsafety: {
+    // Quelle: EatSafely/supabase/functions/delete-user-account (verlangt
+    // { "confirm": true } im Body).
+    supabaseUrl: "https://nuzxoekcoqqrlzktflcg.supabase.co",
+    anonKey: "sb_publishable_pL98QdBBvD9FC9qp5NEEyQ_cA_DfYAR",
+    deleteFunction: "delete-user-account",
+    deleteBody: JSON.stringify({ confirm: true }),
+    confirm: {
+      de: "Mir ist klar, dass mein Konto samt Allergien, Einkaufsliste, Favoriten und Wochenplänen endgültig gelöscht wird.",
+      en: "I understand that my account including allergies, shopping list, favourites and weekly plans will be permanently deleted.",
+    },
+    success: {
+      de: "Ihr Konto und alle personenbezogenen Daten wurden entfernt. Denken Sie daran, ein laufendes Abo bei Google Play zu kündigen.",
+      en: "Your account and all personal data have been removed. Remember to cancel an active subscription in Google Play.",
+    },
+    mailSubject: "Konto löschen – EatSafety",
+    sections: {
+      de: [{"paragraphs": ["Diese Seite erklärt, wie Sie Ihr Konto in der App EatSafety von SimplyNext und alle zugehörigen Daten löschen. Sie können die Löschung direkt in der App oder hier auf dieser Seite vornehmen."]}, {"heading": "Wichtig vor der Löschung", "list": ["Keine Wiederherstellung: Gelöschte Daten lassen sich nicht wiederherstellen.", "Abo kündigen: Das Löschen des Kontos beendet kein laufendes Abo. Abos werden über Google Play abgerechnet und müssen dort gekündigt werden: Google Play Store öffnen → Profilbild → Zahlungen und Abos → Abos → EatSafety → Abo kündigen."], "slot": "subscriptions"}, {"heading": "Möglichkeit 1: In der App löschen", "ordered": true, "list": ["Öffnen Sie EatSafety und melden Sie sich an.", "Öffnen Sie die Einstellungen.", "Tippen Sie auf „Konto löschen“ und bestätigen Sie."], "afterList": ["Die Löschung erfolgt sofort."]}, {"heading": "Möglichkeit 2: Hier auf dieser Seite löschen", "paragraphs": ["Melden Sie sich mit der E-Mail-Adresse und dem Passwort Ihres EatSafety-Kontos an. Ihre Anmeldedaten gehen verschlüsselt direkt an unseren Anmeldedienst und werden auf dieser Website nicht gespeichert. Die Löschung erfolgt sofort."], "slot": "form"}, {"paragraphs": ["Kein Zugang mehr zu Ihrem Konto oder mit Google angemeldet und kein Passwort? Schreiben Sie von Ihrer registrierten E-Mail-Adresse an info@simplynext.de (Betreff: „Konto löschen – EatSafety“). Wir löschen Ihr Konto innerhalb von 30 Tagen und bestätigen es Ihnen per E-Mail."], "slot": "mail"}, {"heading": "Welche Daten gelöscht werden", "paragraphs": ["Endgültig gelöscht werden alle personenbezogenen Daten, darunter:"], "list": ["Ihr Konto einschließlich E-Mail-Adresse, Anmeldedaten und Anzeigename", "Ihre Allergien und Unverträglichkeiten samt Notizen (Gesundheitsdaten)", "Einkaufsliste, Rezept-Verlauf, Favoriten, Wochenpläne und Reste-Einträge", "Ihre Einstellungen und Profilangaben"]}, {"heading": "Welche Daten nicht gelöscht werden", "list": ["Anonyme Rezeptdaten (Rezepttexte, Zutatenlisten, erzeugte Bilder) können im gemeinsamen Rezept-Pool bleiben; sie lassen keinen Rückschluss auf Sie zu.", "Kaufbelege bei Google Play: Abos werden über Google Play verkauft und abgerechnet. Google bewahrt Ihre Bestellungen nach eigenen Bestimmungen auf (policies.google.com/privacy)."], "slot": "footer"}],
+      en: [{"paragraphs": ["This page explains how to delete your account in the app EatSafety by SimplyNext and all associated data. You can delete it directly in the app or here on this page."]}, {"heading": "Important Before Deleting", "list": ["No recovery: Deleted data cannot be restored.", "Cancel your subscription: Deleting the account does not end an active subscription. Subscriptions are billed via Google Play and must be cancelled there: open the Google Play Store → profile picture → Payments & subscriptions → Subscriptions → EatSafety → Cancel subscription."], "slot": "subscriptions"}, {"heading": "Option 1: Delete in the App", "ordered": true, "list": ["Open EatSafety and sign in.", "Open the Settings.", "Tap “Delete account” and confirm."], "afterList": ["The deletion takes effect immediately."]}, {"heading": "Option 2: Delete Here on This Page", "paragraphs": ["Sign in with the e-mail address and password of your EatSafety account. Your sign-in details are sent encrypted directly to our authentication service and are not stored on this website. The deletion takes effect immediately."], "slot": "form"}, {"paragraphs": ["No longer have access to your account, or signed in with Google and have no password? Write from your registered e-mail address to info@simplynext.de (subject: “Konto löschen – EatSafety”). We will delete your account within 30 days and confirm it to you by e-mail."], "slot": "mail"}, {"heading": "Which Data Is Deleted", "paragraphs": ["All personal data is permanently deleted, including:"], "list": ["your account including e-mail address, sign-in data and display name", "your allergies and intolerances including notes (health data)", "shopping list, recipe history, favourites, weekly plans and leftover entries", "your settings and profile details"]}, {"heading": "Which Data Is Not Deleted", "list": ["Anonymous recipe data (recipe texts, ingredient lists, generated images) may remain in the shared recipe pool; it allows no conclusions about you.", "Purchase receipts at Google Play: Subscriptions are sold and billed via Google Play. Google retains your orders in accordance with its own terms (policies.google.com/privacy)."], "slot": "footer"}],
+    },
+  },
   wefixit: {
     supabaseUrl: "https://zbrlhswafnlpfwqikapu.supabase.co",
     anonKey:
@@ -169,6 +195,7 @@ export const accountDeletion: Record<AccountDeletionSlug, AccountDeletionConfig>
     anonKey:
       "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3c3d3dXVld3htb21rb3NpZWV6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE1MDIyMTIsImV4cCI6MjA4NzA3ODIxMn0.TkyEMSSwoMxQJm6tmEAtxQgknDJeMJL03RGiAlbsatg",
     mailSubject: "Konto löschen – WerkFlow",
+    sendPassword: true,
     // Quelle: werkflow/docs/konto-loeschen.md. Ergänzt um „Möglichkeit 2: Hier
     // auf dieser Seite löschen“; der E-Mail-Antrag steht nur noch als Hinweis
     // für Nutzer ohne Kontozugang darunter (Passwort vergessen, E-Mail nie
@@ -202,7 +229,7 @@ export const accountDeletion: Record<AccountDeletionSlug, AccountDeletionConfig>
         {
           heading: "Möglichkeit 2: Hier auf dieser Seite löschen",
           paragraphs: [
-            "Melden Sie sich mit der E-Mail-Adresse und dem Passwort Ihres WerkFlow-Kontos an. Ihre Anmeldedaten gehen verschlüsselt direkt an unseren Anmeldedienst und werden auf dieser Website nicht gespeichert. Die Löschung erfolgt sofort.",
+            "Melden Sie sich mit der E-Mail-Adresse und dem Passwort Ihres WerkFlow-Kontos an. Ihre Anmeldedaten gehen verschlüsselt an unseren Anmeldedienst. Zur Bestätigung der Löschung wird das Passwort einmal verschlüsselt über unsere Website an die Löschfunktion weitergereicht. Auf dieser Website wird es nicht gespeichert. Die Löschung erfolgt sofort.",
           ],
           slot: "form",
         },
@@ -263,7 +290,7 @@ export const accountDeletion: Record<AccountDeletionSlug, AccountDeletionConfig>
         {
           heading: "Option 2: Delete Here on This Page",
           paragraphs: [
-            "Sign in with the e-mail address and password of your WerkFlow account. Your sign-in details are sent encrypted directly to our authentication service and are not stored on this website. The deletion takes effect immediately.",
+            "Sign in with the e-mail address and password of your WerkFlow account. Your sign-in details are sent encrypted to our authentication service. To confirm the deletion, the password is passed on once, encrypted, through our website to the deletion function. It is not stored on this website. The deletion takes effect immediately.",
           ],
           slot: "form",
         },
