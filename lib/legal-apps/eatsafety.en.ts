@@ -219,6 +219,12 @@ export const eatsafetyDatenschutzEn: LegalSection[] = [
           "text image descriptions only, no personal data"
         ],
         [
+          "Plus Five Five, Inc. (Resend)",
+          "sending account emails (email confirmation, password reset)",
+          "USA (San Francisco)",
+          "your email address and the email content (confirmation link), no health data"
+        ],
+        [
           "Open Food Facts",
           "open product database for the barcode scanner, queried directly from your device",
           "France (EU)",

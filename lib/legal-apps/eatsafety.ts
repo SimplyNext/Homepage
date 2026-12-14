@@ -219,6 +219,12 @@ export const eatsafetyDatenschutz: LegalSection[] = [
           "ausschließlich Text-Bildbeschreibungen, keine personenbezogenen Daten"
         ],
         [
+          "Plus Five Five, Inc. (Resend)",
+          "Versand der Konto-E-Mails (Bestätigung der E-Mail-Adresse, Passwort zurücksetzen)",
+          "USA (San Francisco)",
+          "deine E-Mail-Adresse und der Inhalt der E-Mail (Bestätigungs-Link), keine Gesundheitsdaten"
+        ],
+        [
           "Open Food Facts",
           "offene Produktdatenbank für den Barcode-Scanner, Abruf direkt von deinem Gerät",
           "Frankreich (EU)",

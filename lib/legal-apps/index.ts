@@ -36,7 +36,7 @@ const appLegal: Record<string, AppLegal> = {
     de: { datenschutz: eatsafetyDatenschutz, agb: eatsafetyAgb },
     en: { datenschutz: eatsafetyDatenschutzEn, agb: eatsafetyAgbEn },
     updated: {
-      datenschutz: { de: "10.12.2026", en: "10 December 2026" },
+      datenschutz: { de: "14.12.2026", en: "14 December 2026" },
       agb: { de: "10.12.2026", en: "10 December 2026" },
     },
   },
