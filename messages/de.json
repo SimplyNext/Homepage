@@ -343,5 +343,13 @@
         "Krankenakte mit Foto-Vorschau"
       ]
     }
+  },
+  "szene": {
+    "figuresAi": "Figuren KI-generiert",
+    "imageAi": "Bild KI-generiert",
+    "swipeMore": "Wischen für mehr Apps →",
+    "prevScreen": "Vorheriger Bildschirm",
+    "nextScreen": "Nächster Bildschirm",
+    "carousel": "Karussell"
   }
 }

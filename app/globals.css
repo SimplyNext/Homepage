@@ -250,3 +250,35 @@ html.lenis body {
     animation: none;
   }
 }
+
+/* Schriften der Apps, nur für ihren Namen. */
+@font-face {
+  font-family: "App Archivo";
+  src: url("/fonts/apps/archivo.ttf") format("truetype");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "App Sora";
+  src: url("/fonts/apps/sora.ttf") format("truetype");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "App Quicksand";
+  src: url("/fonts/apps/quicksand.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "App Inter";
+  src: url("/fonts/apps/inter.ttf") format("truetype");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "App PatrickHand";
+  src: url("/fonts/apps/patrick-hand.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}

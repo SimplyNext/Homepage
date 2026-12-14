@@ -343,5 +343,13 @@
         "Health record with photo preview"
       ]
     }
+  },
+  "szene": {
+    "figuresAi": "Characters AI-generated",
+    "imageAi": "AI-generated image",
+    "swipeMore": "Swipe for more apps →",
+    "prevScreen": "Previous screen",
+    "nextScreen": "Next screen",
+    "carousel": "carousel"
   }
 }

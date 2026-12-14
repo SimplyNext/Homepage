@@ -204,7 +204,7 @@ export const apps: AppData[] = [
     status: "live",
     accent: "#EAA216",
     accentLight: "#7A5A0C",
-    hero: "/images/apps/fabula/hero.png",
+    hero: "/images/apps/fabula/icon-panda.png",
     heroFit: "contain",
     shots: [
       { src: "/images/apps/fabula/fabula_1.png" },

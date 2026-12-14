@@ -1,5 +1,6 @@
 "use client";
 
+
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -9,7 +10,11 @@ import TransitionLink from "@/components/ui/TransitionLink";
 import Reveal from "@/components/ui/Reveal";
 import { coverShot, type AppData } from "@/lib/apps";
 import { useAppContent } from "@/lib/useAppContent";
-import { stageApps, stageColor } from "@/lib/galerie";
+import { stageApps } from "@/lib/galerie";
+import { scenes } from "@/lib/app-scenes";
+import Cast from "@/components/sections/app/Cast";
+
+const stageColor = (app: AppData) => scenes[app.slug].panel;
 
 /**
  * Die App-Bühne: auf Desktop eine angepinnte Fläche. Beim Scrollen schiebt
@@ -213,14 +218,9 @@ function StageLayer({
         </TransitionLink>
       </div>
 
-      <ul className="absolute right-[clamp(3.5rem,7vw,7.5rem)] top-1/2 hidden w-[min(22vw,460px)] -translate-y-1/2 flex-col gap-7 lg:flex">
-        {content.features.slice(0, 2).map((f) => (
-          <li key={f.title} className="border-t-2 border-[#14161C] pt-4">
-            <p className="text-[clamp(1.15rem,1.3vw,1.6rem)] font-semibold">{f.title}</p>
-            <p className="mt-1.5 line-clamp-4 text-[clamp(0.95rem,1.05vw,1.25rem)] leading-snug">{f.text}</p>
-          </li>
-        ))}
-      </ul>
+      <div className="pointer-events-none absolute bottom-0 right-[clamp(3rem,8vw,11rem)] flex items-end">
+        <Cast scene={scenes[app.slug]} height="80svh" className="drop-shadow-[0_24px_30px_rgba(20,22,28,.3)]" />
+      </div>
     </div>
   );
 }
@@ -262,14 +262,13 @@ function MobileCard({
           {t("stageVisit")}
           <ArrowUpRight size={18} aria-hidden />
         </TransitionLink>
-        <div className="relative mx-auto mt-8 aspect-[1080/1500] w-[min(240px,70%)] overflow-hidden rounded-t-[30px] border-[7px] border-b-0 border-[#14161C] bg-[#14161C]">
-          <Image
-            src={coverShot(app, locale)}
-            alt={`${app.name} – ${shotAlt}`}
-            fill
-            sizes="240px"
-            className="object-cover object-top"
-          />
+        <div className="relative mt-6 h-[340px]">
+          <div className="absolute bottom-0 left-0 aspect-[1080/1500] w-[56%] max-w-[230px] overflow-hidden rounded-t-[26px] border-[6px] border-b-0 border-[#14161C] bg-[#14161C]">
+            <Image src={coverShot(app, locale)} alt={`${app.name} – ${shotAlt}`} fill sizes="240px" className="object-cover object-top" />
+          </div>
+          <div className="absolute -right-2 bottom-0 drop-shadow-[0_14px_18px_rgba(20,22,28,.3)]">
+            <Cast scene={scenes[app.slug]} height="330px" />
+          </div>
         </div>
       </div>
     </Reveal>
