@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import PasswordInput from "@/components/layout/PasswordInput";
 
@@ -14,12 +14,19 @@ type Status = "idle" | "working" | "done" | "error";
  * das die Edge-Function `delete-account` der App aufruft. Nur mit `sendPassword`
  * geht das Passwort zur Bestätigung mit. Token und Passwort
  * leben nur im Speicher dieser Komponente.
+ *
+ * Mit `googleLogin` gibt es zusätzlich „Mit Google bestätigen“ für Konten ohne
+ * Passwort: Weiterleitung zur Google-Anmeldung bei Supabase, Rückkehr auf diese
+ * Seite mit dem Zugriffstoken im URL-Fragment (wird sofort entfernt). Die
+ * Lösch-Funktion akzeptiert das Token nur, wenn die Google-Anmeldung höchstens
+ * 10 Minuten alt ist. Die Pflichtfelder (Checkbox, Wort) folgen nach der Rückkehr.
  */
 export default function AccountDeletionForm({
   slug,
   supabaseUrl,
   anonKey,
   sendPassword,
+  googleLogin,
   confirmText,
   successText,
 }: {
@@ -28,6 +35,8 @@ export default function AccountDeletionForm({
   anonKey: string;
   /** Die Lösch-Funktion verlangt das Passwort zur Bestätigung (WerkFlow). */
   sendPassword?: boolean;
+  /** „Mit Google bestätigen“ anbieten (Konten ohne Passwort). */
+  googleLogin?: boolean;
   /** App-eigener Text statt der Standard-Checkbox („Belege gesichert“). */
   confirmText?: string;
   /** App-eigener Text nach der Löschung statt des Abo-Hinweises. */
@@ -43,7 +52,48 @@ export default function AccountDeletionForm({
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
 
-  const ready = email.trim() !== "" && password !== "" && backedUp && typed.trim().toUpperCase() === word;
+  const [googleToken, setGoogleToken] = useState<string | null>(null);
+  const [googleEmail, setGoogleEmail] = useState("");
+
+  // Rückkehr von der Google-Anmeldung: Token steht im Fragment (#access_token=…),
+  // Fehler im Fragment oder in der Query. Danach sofort aus der Adresszeile entfernen.
+  useEffect(() => {
+    if (!googleLogin) return;
+    const raw = window.location.hash.replace(/^#/, "") || window.location.search.replace(/^\?/, "");
+    if (!raw) return;
+    const params = new URLSearchParams(raw);
+    const token = params.get("access_token");
+    const failed = params.get("error") || params.get("error_description");
+    if (!token && !failed) return;
+    window.history.replaceState(null, "", window.location.pathname);
+    if (token) {
+      setGoogleToken(token);
+      try {
+        const payload = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+        if (typeof payload.email === "string") setGoogleEmail(payload.email);
+      } catch {
+        /* Anzeige der Adresse ist nur Komfort */
+      }
+    } else {
+      setError(t("errorGoogle"));
+      setStatus("error");
+    }
+  }, [googleLogin, t]);
+
+  function startGoogle() {
+    const back = `${window.location.origin}${window.location.pathname}`;
+    window.location.href = `${supabaseUrl}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(back)}`;
+  }
+
+  function cancelGoogle() {
+    setGoogleToken(null);
+    setGoogleEmail("");
+    setStatus("idle");
+    setError("");
+  }
+
+  const confirmed = backedUp && typed.trim().toUpperCase() === word;
+  const ready = confirmed && (googleToken ? true : email.trim() !== "" && password !== "");
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -52,40 +102,50 @@ export default function AccountDeletionForm({
     setError("");
 
     try {
-      const login = await fetch(`${supabaseUrl}/auth/v1/token?grant_type=password`, {
-        method: "POST",
-        headers: { apikey: anonKey, "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), password }),
-      });
-      if (!login.ok) {
-        const body = await login.json().catch(() => ({}));
-        const code = body?.error_code ?? body?.code ?? "";
-        setError(
-          login.status === 429
-            ? t("errorRateLimit")
-            : code === "email_not_confirmed"
-              ? t("errorNotConfirmed")
-              : login.status === 400
-                ? t("errorCredentials")
-                : t("errorGeneric"),
-        );
-        setStatus("error");
-        return;
+      let token = googleToken;
+      if (!token) {
+        const login = await fetch(`${supabaseUrl}/auth/v1/token?grant_type=password`, {
+          method: "POST",
+          headers: { apikey: anonKey, "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email.trim(), password }),
+        });
+        if (!login.ok) {
+          const body = await login.json().catch(() => ({}));
+          const code = body?.error_code ?? body?.code ?? "";
+          setError(
+            login.status === 429
+              ? t("errorRateLimit")
+              : code === "email_not_confirmed"
+                ? t("errorNotConfirmed")
+                : login.status === 400
+                  ? t("errorCredentials")
+                  : t("errorGeneric"),
+          );
+          setStatus("error");
+          return;
+        }
+        token = (await login.json()).access_token as string;
       }
-      const { access_token: token } = await login.json();
 
       const del = await fetch(`/api/account-deletion/${slug}`, {
         method: "POST",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-        body: JSON.stringify(sendPassword ? { password } : {}),
+        body: JSON.stringify(sendPassword && !googleToken ? { password } : {}),
       });
       if (!del.ok) {
-        setError(t("errorGeneric"));
+        if (del.status === 403) {
+          // Google: Anmeldung älter als 10 Minuten. Passwort: falsch.
+          if (googleToken) setGoogleToken(null);
+          setError(googleToken ? t("errorReauth") : t("errorCredentials"));
+        } else {
+          setError(t("errorGeneric"));
+        }
         setStatus("error");
         return;
       }
 
       setPassword("");
+      setGoogleToken(null);
       setStatus("done");
     } catch {
       setError(t("errorGeneric"));
@@ -107,27 +167,50 @@ export default function AccountDeletionForm({
 
   return (
     <form onSubmit={onSubmit} className="mt-6 space-y-4 rounded-lg border border-line p-5" noValidate>
-      <label className="block text-sm">
-        {t("email")}
-        <input
-          type="email"
-          autoComplete="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className={field}
-          required
-        />
-      </label>
-      <label className="block text-sm">
-        {t("password")}
-        <PasswordInput
-          autoComplete="current-password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className={field}
-          required
-        />
-      </label>
+      {googleToken ? (
+        <div className="rounded-lg border border-line bg-base-800 px-3.5 py-3 text-sm leading-relaxed">
+          <p>{googleEmail ? t("googleSignedIn", { email: googleEmail }) : t("googleSignedInNoEmail")}</p>
+          <button type="button" onClick={cancelGoogle} className="mt-2 text-ink-muted underline underline-offset-4 hover:text-ink">
+            {t("googleCancel")}
+          </button>
+        </div>
+      ) : (
+        <>
+          {googleLogin && (
+            <>
+              <button
+                type="button"
+                onClick={startGoogle}
+                className="w-full rounded-full border border-line px-5 py-3 text-sm font-medium transition-colors hover:border-ink"
+              >
+                {t("googleButton")}
+              </button>
+              <p className="text-center text-sm text-ink-faint">{t("or")}</p>
+            </>
+          )}
+          <label className="block text-sm">
+            {t("email")}
+            <input
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className={field}
+              required
+            />
+          </label>
+          <label className="block text-sm">
+            {t("password")}
+            <PasswordInput
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className={field}
+              required
+            />
+          </label>
+        </>
+      )}
       <label className="flex items-start gap-3 text-sm leading-relaxed text-ink-muted">
         <input
           type="checkbox"

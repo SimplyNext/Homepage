@@ -112,7 +112,14 @@
       "errorRateLimit": "Zu viele Versuche. Bitte warten Sie einige Minuten und versuchen Sie es erneut.",
       "errorGeneric": "Die Löschung hat nicht geklappt. Bitte versuchen Sie es später erneut oder beantragen Sie die Löschung per E-Mail.",
       "successTitle": "Ihr Konto wurde gelöscht.",
-      "successText": "Alle zugehörigen Daten wurden entfernt. Denken Sie daran, ein laufendes Abo bei Google Play zu kündigen."
+      "successText": "Alle zugehörigen Daten wurden entfernt. Denken Sie daran, ein laufendes Abo bei Google Play zu kündigen.",
+      "googleButton": "Mit Google bestätigen",
+      "or": "oder mit E-Mail und Passwort",
+      "googleSignedIn": "Mit Google angemeldet als {email}. Bestätigen Sie die Löschung unten innerhalb von 10 Minuten.",
+      "googleSignedInNoEmail": "Mit Google angemeldet. Bestätigen Sie die Löschung unten innerhalb von 10 Minuten.",
+      "googleCancel": "Abbrechen",
+      "errorGoogle": "Die Anmeldung mit Google hat nicht geklappt. Bitte versuchen Sie es erneut oder nutzen Sie E-Mail und Passwort.",
+      "errorReauth": "Die Google-Anmeldung ist zu alt oder wurde nicht erkannt. Bitte melden Sie sich erneut mit Google an und bestätigen Sie die Löschung innerhalb von 10 Minuten."
     }
   },
   "notFound": {

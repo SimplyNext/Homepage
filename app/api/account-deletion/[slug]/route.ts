@@ -15,7 +15,9 @@ import { hasAccountDeletion } from "@/lib/account-deletion-apps";
  *
  * Ausnahme `sendPassword` (WerkFlow): Die Lösch-Funktion verlangt das Passwort
  * zur Bestätigung. Es wird dann nur durchgereicht, nie gespeichert oder
- * protokolliert.
+ * protokolliert. Ohne Passwort (`{}`) prüft die Funktion selbst, ob das Token
+ * aus einer frischen Google-Anmeldung stammt (höchstens 10 Minuten alt) und
+ * antwortet sonst mit 403.
  */
 export async function POST(req: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -28,8 +30,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
   let body = config.deleteBody ?? "{}";
   if (config.sendPassword) {
     const { password } = await req.json().catch(() => ({}));
-    if (typeof password !== "string" || !password) return Response.json({ ok: false }, { status: 400 });
-    body = JSON.stringify({ password });
+    body = typeof password === "string" && password ? JSON.stringify({ password }) : "{}";
   }
 
   try {
@@ -40,9 +41,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
       cache: "no-store",
     });
     // Details der Funktion bewusst nicht durchreichen – der Browser braucht
-    // nur „geklappt“, „nicht angemeldet“ oder „fehlgeschlagen“.
+    // nur „geklappt“, „nicht angemeldet / nicht bestätigt“ oder „fehlgeschlagen“.
     if (res.ok) return Response.json({ ok: true });
-    return Response.json({ ok: false }, { status: res.status === 401 ? 401 : 502 });
+    // 403 = Passwort falsch oder keine frische Google-Anmeldung (REAUTH_*).
+    return Response.json({ ok: false }, { status: res.status === 401 || res.status === 403 ? res.status : 502 });
   } catch {
     return Response.json({ ok: false }, { status: 502 });
   }

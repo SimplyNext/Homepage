@@ -24,6 +24,9 @@ export type AccountDeletionConfig = {
   deleteBody?: string;
   /** true, wenn die Lösch-Funktion der App das Passwort zur Bestätigung verlangt. */
   sendPassword?: boolean;
+  /** „Mit Google bestätigen“ anbieten; die Lösch-Funktion nimmt dann auch ein
+   *  Token aus einer frischen Google-Anmeldung ohne Passwort (WerkFlow). */
+  googleLogin?: boolean;
   sections: Record<"de" | "en", LegalSection[]>;
   /** Text der Pflicht-Checkbox, falls er vom Standard (Belege gesichert)
    *  abweicht – z. B. für Apps ohne Angebote und Rechnungen. */
@@ -196,6 +199,7 @@ export const accountDeletion: Record<AccountDeletionSlug, AccountDeletionConfig>
       "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB3c3d3dXVld3htb21rb3NpZWV6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE1MDIyMTIsImV4cCI6MjA4NzA3ODIxMn0.TkyEMSSwoMxQJm6tmEAtxQgknDJeMJL03RGiAlbsatg",
     mailSubject: "Konto löschen – WerkFlow",
     sendPassword: true,
+    googleLogin: true,
     // Quelle: werkflow/docs/konto-loeschen.md. Ergänzt um „Möglichkeit 2: Hier
     // auf dieser Seite löschen“; der E-Mail-Antrag steht nur noch als Hinweis
     // für Nutzer ohne Kontozugang darunter (Passwort vergessen, E-Mail nie
@@ -229,7 +233,7 @@ export const accountDeletion: Record<AccountDeletionSlug, AccountDeletionConfig>
         {
           heading: "Möglichkeit 2: Hier auf dieser Seite löschen",
           paragraphs: [
-            "Melden Sie sich mit der E-Mail-Adresse und dem Passwort Ihres WerkFlow-Kontos an. Ihre Anmeldedaten gehen verschlüsselt an unseren Anmeldedienst. Zur Bestätigung der Löschung wird das Passwort einmal verschlüsselt über unsere Website an die Löschfunktion weitergereicht. Auf dieser Website wird es nicht gespeichert. Die Löschung erfolgt sofort.",
+            "Melden Sie sich mit der E-Mail-Adresse und dem Passwort Ihres WerkFlow-Kontos an. Ihre Anmeldedaten gehen verschlüsselt an unseren Anmeldedienst. Zur Bestätigung der Löschung wird das Passwort einmal verschlüsselt über unsere Website an die Löschfunktion weitergereicht. Auf dieser Website wird es nicht gespeichert. Haben Sie sich in der App mit Google angemeldet und kein Passwort, wählen Sie „Mit Google bestätigen“: Sie werden zu Google weitergeleitet, melden sich dort an und kehren hierher zurück. Die Löschung muss dann innerhalb von 10 Minuten nach dieser Anmeldung bestätigt werden. Die Löschung erfolgt sofort.",
           ],
           slot: "form",
         },
@@ -290,7 +294,7 @@ export const accountDeletion: Record<AccountDeletionSlug, AccountDeletionConfig>
         {
           heading: "Option 2: Delete Here on This Page",
           paragraphs: [
-            "Sign in with the e-mail address and password of your WerkFlow account. Your sign-in details are sent encrypted to our authentication service. To confirm the deletion, the password is passed on once, encrypted, through our website to the deletion function. It is not stored on this website. The deletion takes effect immediately.",
+            "Sign in with the e-mail address and password of your WerkFlow account. Your sign-in details are sent encrypted to our authentication service. To confirm the deletion, the password is passed on once, encrypted, through our website to the deletion function. It is not stored on this website. If you signed in to the app with Google and have no password, choose “Confirm with Google”: you are redirected to Google, sign in there and return to this page. You then have to confirm the deletion within 10 minutes of that sign-in. The deletion takes effect immediately.",
           ],
           slot: "form",
         },

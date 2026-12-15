@@ -112,7 +112,14 @@
       "errorRateLimit": "Too many attempts. Please wait a few minutes and try again.",
       "errorGeneric": "The deletion did not work. Please try again later or request deletion by e-mail.",
       "successTitle": "Your account has been deleted.",
-      "successText": "All associated data has been removed. Remember to cancel any active subscription on Google Play."
+      "successText": "All associated data has been removed. Remember to cancel any active subscription on Google Play.",
+      "googleButton": "Confirm with Google",
+      "or": "or with e-mail and password",
+      "googleSignedIn": "Signed in with Google as {email}. Confirm the deletion below within 10 minutes.",
+      "googleSignedInNoEmail": "Signed in with Google. Confirm the deletion below within 10 minutes.",
+      "googleCancel": "Cancel",
+      "errorGoogle": "Signing in with Google did not work. Please try again or use e-mail and password.",
+      "errorReauth": "The Google sign-in is too old or was not recognised. Please sign in with Google again and confirm the deletion within 10 minutes."
     }
   },
   "notFound": {
