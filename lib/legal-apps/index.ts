@@ -48,8 +48,8 @@ const appLegal: Record<string, AppLegal> = {
     de: { datenschutz: werkflowDatenschutz, agb: werkflowAgb },
     en: { datenschutz: werkflowDatenschutzEn, agb: werkflowAgbEn },
     updated: {
-      datenschutz: { de: "Oktober 2026", en: "October 2026" },
-      agb: { de: "Oktober 2026", en: "October 2026" },
+      datenschutz: { de: "Dezember 2026", en: "December 2026" },
+      agb: { de: "Dezember 2026", en: "December 2026" },
     },
   },
   fabula: {
