@@ -50,13 +50,13 @@ export default function Header() {
   };
 
   const link =
-    "inline-flex min-h-[44px] items-center rounded-full px-4 text-[1rem] font-medium transition-colors hover:bg-base-900 sm:px-5";
+    "inline-flex min-h-[44px] items-center rounded-full px-3 text-[1rem] font-medium transition-colors hover:bg-base-900 sm:px-5";
 
   return (
     <header>
       <TransitionLink
         href="/"
-        className="absolute left-[clamp(1.25rem,4vw,4rem)] top-[calc(env(safe-area-inset-top)+1.75rem)] z-[90] flex items-center gap-[0.34em] font-display text-2xl font-extrabold tracking-[-0.035em] text-ink"
+        className="absolute left-[clamp(1.25rem,4vw,4rem)] top-[calc(env(safe-area-inset-top)+1.75rem)] z-[90] flex items-center gap-[0.34em] font-display text-[clamp(1.15rem,5.6vw,1.5rem)] font-extrabold tracking-[-0.035em] text-ink"
         data-cursor
         onMouseEnter={replayLogo}
       >
