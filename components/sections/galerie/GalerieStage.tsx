@@ -13,6 +13,7 @@ import { useAppContent } from "@/lib/useAppContent";
 import { stageApps } from "@/lib/galerie";
 import { scenes } from "@/lib/app-scenes";
 import Cast from "@/components/sections/app/Cast";
+import FigureToggle from "@/components/ui/FigureToggle";
 
 const stageColor = (app: AppData) => scenes[app.slug].panel;
 
@@ -120,7 +121,7 @@ export default function GalerieStage() {
         className="relative hidden h-[100svh] overflow-hidden md:block motion-reduce:md:hidden"
       >
         {list.map((app, i) => (
-          <StageLayer key={app.slug} app={app} index={i} total={list.length} />
+          <StageLayer key={app.slug} app={app} index={i} total={list.length} play={Math.abs(i - active) <= 1} />
         ))}
 
         {/* Gerät in der Mitte – liegt über allen Farbflächen */}
@@ -141,6 +142,8 @@ export default function GalerieStage() {
             </div>
           ))}
         </div>
+
+        <FigureToggle className="absolute bottom-5 left-[clamp(1.5rem,6vw,6rem)] z-40" />
 
         {/* Fortschritt: ein Punkt je App in ihrer Farbe */}
         <div
@@ -175,10 +178,12 @@ function StageLayer({
   app,
   index,
   total,
+  play,
 }: {
   app: AppData;
   index: number;
   total: number;
+  play: boolean;
 }) {
   const content = useAppContent(app.slug);
   const t = useTranslations("galerie");
@@ -219,7 +224,7 @@ function StageLayer({
       </div>
 
       <div className="pointer-events-none absolute bottom-0 right-[clamp(3rem,8vw,11rem)] flex items-end">
-        <Cast scene={scenes[app.slug]} height="80svh" className="drop-shadow-[0_24px_30px_rgba(20,22,28,.3)]" />
+        <Cast scene={scenes[app.slug]} height="80svh" play={play} large className="drop-shadow-[0_24px_30px_rgba(20,22,28,.3)]" />
       </div>
     </div>
   );

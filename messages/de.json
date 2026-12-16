@@ -352,6 +352,8 @@
     }
   },
   "szene": {
+    "pauseFigures": "Figuren anhalten",
+    "playFigures": "Figuren abspielen",
     "figuresAi": "Figuren KI-generiert",
     "imageAi": "Bild KI-generiert",
     "swipeMore": "Wischen für mehr Apps →",

@@ -11,6 +11,7 @@ import { useAppContent } from "@/lib/useAppContent";
 import { coverShot, getApp } from "@/lib/apps";
 import { scenes } from "@/lib/app-scenes";
 import Cast from "./Cast";
+import FigureToggle from "@/components/ui/FigureToggle";
 
 export const DISPLAY_FONT = { fontFamily: "'Bricolage Grotesque Variable', sans-serif" };
 
@@ -104,7 +105,7 @@ export default function AppHero({ slug }: { slug: string }) {
 
         <div className={`pointer-events-none absolute inset-x-0 z-10 flex justify-center ${scene.companion ? "bottom-[8vh]" : "bottom-[3vh]"}`}>
           <div className="l-figure origin-bottom will-change-transform">
-            <Cast scene={scene} height={`${scene.tall}svh`} className="drop-shadow-[0_24px_30px_rgba(0,0,0,.35)]" />
+            <Cast scene={scene} height={`${scene.tall}svh`} large className="drop-shadow-[0_24px_30px_rgba(0,0,0,.35)]" />
           </div>
         </div>
 
@@ -138,6 +139,7 @@ export default function AppHero({ slug }: { slug: string }) {
           ))}
         </div>
 
+        {scene.motion && <FigureToggle className="absolute bottom-3 left-3 z-40" />}
         <span className="absolute bottom-2 right-3 z-40 rounded-full bg-[#000000a6] px-2 py-0.5 text-[10px] text-[#ffffff]">
           {t("imageAi")}
         </span>
