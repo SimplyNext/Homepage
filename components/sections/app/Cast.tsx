@@ -21,11 +21,13 @@ type Props = {
 export default function Cast({ scene, height, className = "", play = true, large = false }: Props) {
   const c = scene.companion;
   const locale = useLocale() === "en" ? "en" : "de";
-  const clip = useFigureVideo() ? scene.motion : undefined;
+  const format = useFigureVideo();
+  const clip = format ? scene.motion : undefined;
 
   const box = useRef<HTMLDivElement>(null);
   const still = useRef<HTMLImageElement>(null);
   const video = useRef<HTMLVideoElement>(null);
+  const overlay = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [src, setSrc] = useState<string>();
   const [ready, setReady] = useState(false);
@@ -41,9 +43,13 @@ export default function Cast({ scene, height, className = "", play = true, large
   // Erst laden, wenn die Figur wirklich zu sehen ist.
   useEffect(() => {
     if (!run || src) return;
-    const suffix = large && window.innerWidth >= 768 ? "" : "-klein";
-    setSrc(`/videos/figuren/${clip!.file}${suffix}.webm`);
-  }, [run, src, large, clip]);
+    const suffix = large && (format === "webp" || window.innerWidth >= 768) ? "" : "-klein";
+    setSrc(`/videos/figuren/${clip!.file}${suffix}.${format}`);
+  }, [run, src, large, clip, format]);
+
+  useEffect(() => {
+    if (format === "webp" && !run) setReady(false);
+  }, [format, run]);
 
   useEffect(() => {
     const v = video.current;
@@ -58,7 +64,7 @@ export default function Cast({ scene, height, className = "", play = true, large
     if (!clip) return;
     const place = () => {
       const img = still.current;
-      const v = video.current;
+      const v = overlay.current;
       if (!img || !v) return;
       const [w, h] = scene.size;
       const scale = Math.min(img.offsetWidth / w, img.offsetHeight / h);
@@ -104,6 +110,13 @@ export default function Cast({ scene, height, className = "", play = true, large
         />
       )}
       {clip && (
+        <div ref={overlay} className={`pointer-events-none absolute ${ready ? "" : "opacity-0"}`} aria-hidden>
+        {format === "webp" ? (
+          run && src && (
+            <Image unoptimized fill src={src} alt="" loading="eager"
+              onLoad={() => setReady(true)} onError={() => setReady(false)} />
+          )
+        ) : (
         <video
           ref={video}
           src={src}
@@ -120,8 +133,10 @@ export default function Cast({ scene, height, className = "", play = true, large
             else setReady(true);
           }}
           onError={() => setReady(false)}
-          className={`pointer-events-none absolute max-w-none ${ready ? "" : "opacity-0"}`}
+          className="h-full w-full object-fill"
         />
+        )}
+        </div>
       )}
     </div>
   );

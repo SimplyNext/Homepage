@@ -4,18 +4,18 @@
 import { useSyncExternalStore } from "react";
 
 const QUERY = "(prefers-reduced-motion: reduce)";
-let alpha: boolean | undefined;
+type Format = "webp" | "webm" | null;
+let format: Format | undefined;
 
-function canPlayAlpha() {
-  if (alpha === undefined) {
+function getFormat(): Format {
+  if (format === undefined) {
     const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
-    alpha =
-      // Safari und alle iOS-Browser spielen VP9 ab, aber ohne Transparenz (schwarze Fläche).
-      !nav.vendor.startsWith("Apple") &&
-      !nav.connection?.saveData &&
-      document.createElement("video").canPlayType('video/webm; codecs="vp9"') !== "";
+    const apple = nav.vendor.startsWith("Apple") || /iPhone|iPad|iPod/.test(nav.userAgent);
+    if (nav.connection?.saveData) format = null;
+    else if (apple) format = "webp";
+    else format = document.createElement("video").canPlayType('video/webm; codecs="vp9"') ? "webm" : null;
   }
-  return alpha;
+  return format;
 }
 
 function subscribe(onChange: () => void) {
@@ -24,8 +24,8 @@ function subscribe(onChange: () => void) {
   return () => media.removeEventListener("change", onChange);
 }
 
-const snapshot = () => canPlayAlpha() && !window.matchMedia(QUERY).matches;
+const snapshot = () => window.matchMedia(QUERY).matches ? null : getFormat();
 
 export function useFigureVideo() {
-  return useSyncExternalStore(subscribe, snapshot, () => false);
+  return useSyncExternalStore(subscribe, snapshot, () => null);
 }
