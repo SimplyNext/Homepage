@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useLocale } from "next-intl";
-import { useFigureMotion } from "@/hooks/useFigureMotion";
+import { useFigureVideo } from "@/hooks/useFigureVideo";
 import type { Scene } from "@/lib/app-scenes";
 
 type Props = {
@@ -21,8 +21,7 @@ type Props = {
 export default function Cast({ scene, height, className = "", play = true, large = false }: Props) {
   const c = scene.companion;
   const locale = useLocale() === "en" ? "en" : "de";
-  const motion = useFigureMotion();
-  const clip = motion === "aus" ? undefined : scene.motion;
+  const clip = useFigureVideo() ? scene.motion : undefined;
 
   const box = useRef<HTMLDivElement>(null);
   const still = useRef<HTMLImageElement>(null);
@@ -30,7 +29,7 @@ export default function Cast({ scene, height, className = "", play = true, large
   const [visible, setVisible] = useState(false);
   const [src, setSrc] = useState<string>();
   const [ready, setReady] = useState(false);
-  const run = !!clip && visible && play && motion === "laeuft";
+  const run = !!clip && visible && play;
 
   useEffect(() => {
     if (!clip) return;

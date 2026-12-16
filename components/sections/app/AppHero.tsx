@@ -11,7 +11,6 @@ import { useAppContent } from "@/lib/useAppContent";
 import { coverShot, getApp } from "@/lib/apps";
 import { scenes } from "@/lib/app-scenes";
 import Cast from "./Cast";
-import FigureToggle from "@/components/ui/FigureToggle";
 
 export const DISPLAY_FONT = { fontFamily: "'Bricolage Grotesque Variable', sans-serif" };
 
@@ -139,7 +138,6 @@ export default function AppHero({ slug }: { slug: string }) {
           ))}
         </div>
 
-        {scene.motion && <FigureToggle className="absolute bottom-3 left-3 z-40" />}
         <span className="absolute bottom-2 right-3 z-40 rounded-full bg-[#000000a6] px-2 py-0.5 text-[10px] text-[#ffffff]">
           {t("imageAi")}
         </span>

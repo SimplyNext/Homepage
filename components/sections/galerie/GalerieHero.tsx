@@ -12,7 +12,6 @@ import { getApp } from "@/lib/apps";
 import { scenes } from "@/lib/app-scenes";
 import { AppName } from "@/components/sections/app/AppHero";
 import Cast from "@/components/sections/app/Cast";
-import FigureToggle from "@/components/ui/FigureToggle";
 
 // Reihenfolge wie im Gruppenfoto: Coco sitzt vorne in der Mitte.
 const CAST = ["eatsafety", "wefixit", "werkflow", "furly", "shrinkit", "fabula", "nook"];
@@ -48,19 +47,16 @@ export default function GalerieHero() {
           <span className="block">{t("heroLine2")}</span>
         </h1>
         <p className="mt-5 max-w-[34em] text-[clamp(1.05rem,1.3vw,1.5rem)] leading-relaxed text-ink-muted">{t("heroLead")}</p>
-        <div className="mt-6 flex items-center gap-3">
-          <a
-            href="#apps"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollTo("#apps");
-            }}
-            className="inline-flex min-h-[52px] items-center rounded-full bg-ink px-7 font-semibold text-base-900"
-          >
-            {t("heroCta")}
-          </a>
-          <FigureToggle />
-        </div>
+        <a
+          href="#apps"
+          onClick={(e) => {
+            e.preventDefault();
+            scrollTo("#apps");
+          }}
+          className="mt-6 inline-flex min-h-[52px] items-center rounded-full bg-ink px-7 font-semibold text-base-900"
+        >
+          {t("heroCta")}
+        </a>
       </div>
 
       <ul className="relative z-10 mt-4 flex flex-1 snap-x snap-mandatory items-stretch gap-3 overflow-x-auto px-gutter pb-2 md:justify-center md:gap-[0.9vw] md:overflow-visible md:px-4">

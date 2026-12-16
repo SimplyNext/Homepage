@@ -13,7 +13,6 @@ import { useAppContent } from "@/lib/useAppContent";
 import { stageApps } from "@/lib/galerie";
 import { scenes } from "@/lib/app-scenes";
 import Cast from "@/components/sections/app/Cast";
-import FigureToggle from "@/components/ui/FigureToggle";
 
 const stageColor = (app: AppData) => scenes[app.slug].panel;
 
@@ -142,8 +141,6 @@ export default function GalerieStage() {
             </div>
           ))}
         </div>
-
-        <FigureToggle className="absolute bottom-5 left-[clamp(1.5rem,6vw,6rem)] z-40" />
 
         {/* Fortschritt: ein Punkt je App in ihrer Farbe */}
         <div

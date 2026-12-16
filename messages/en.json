@@ -352,8 +352,6 @@
     }
   },
   "szene": {
-    "pauseFigures": "Pause figures",
-    "playFigures": "Play figures",
     "figuresAi": "Characters AI-generated",
     "imageAi": "AI-generated image",
     "swipeMore": "Swipe for more apps →",
