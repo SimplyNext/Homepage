@@ -83,7 +83,7 @@ export default function Rundgang({ app }: { app: AppData }) {
       <div
         ref={stage}
         className="relative mx-auto mt-4 max-w-shell touch-pan-y select-none [--h:min(56svh,460px)] md:[--h:min(62svh,580px)]"
-        style={{ height: "calc(var(--h) + 5.5rem)", ["--w" as string]: "calc(var(--h) * 0.425)" }}
+        style={{ height: "calc(var(--h) + 5.5rem)", ["--w" as string]: app.slug === "furly" ? "calc(var(--h) * 0.46)" : "calc(var(--h) * 0.425)" }}
         onPointerDown={(e) => {
           downX.current = e.clientX;
           swiped.current = false;

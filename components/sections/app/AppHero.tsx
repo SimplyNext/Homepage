@@ -10,6 +10,7 @@ import { PhoneScreenContent } from "@/components/ui/PhoneFrame";
 import { useAppContent } from "@/lib/useAppContent";
 import { coverShot, getApp } from "@/lib/apps";
 import { scenes } from "@/lib/app-scenes";
+import { gallery } from "@/lib/app-gallery";
 import Cast from "./Cast";
 
 export const DISPLAY_FONT = { fontFamily: "'Bricolage Grotesque Variable', sans-serif" };
@@ -35,8 +36,12 @@ export default function AppHero({ slug }: { slug: string }) {
   const t = useTranslations("szene");
   const root = useRef<HTMLDivElement>(null);
 
-  const shots = [coverShot(app, locale), app.shots[1]?.src, app.shots[2]?.src].filter(Boolean) as string[];
-  const steps = content.features.slice(0, shots.length);
+  const indices = slug === "furly" ? [0, 1, 7] : [0, 1, 2];
+  const shots = indices.map(i => i === 0 ? coverShot(app, locale) : app.shots[i]?.src).filter(Boolean) as string[];
+  const steps = slug === "furly" ? indices.map(i => {
+    const [title, text] = gallery.furly.find(stop => stop.shot === i)![locale === "en" ? "en" : "de"];
+    return { title, text };
+  }) : content.features.slice(0, shots.length);
 
   useIsomorphicLayoutEffect(() => {
     registerGSAP();
@@ -111,11 +116,11 @@ export default function AppHero({ slug }: { slug: string }) {
         <div className="l-phone absolute bottom-[6vh] right-[4vw] z-20 will-change-transform md:right-[11vw]">
           <div
             className="relative h-[52vh] overflow-hidden rounded-[2.2rem] border-[7px] border-[#16130e] bg-[#16130e] shadow-2xl md:h-[76vh]"
-            style={{ aspectRatio: "1080 / 2640" }}
+            style={{ aspectRatio: slug === "furly" ? "0.46" : "1080 / 2640" }}
           >
             {shots.map((src, i) => (
               <div key={src} className={`l-shot-${i} absolute inset-0`} style={{ opacity: i === 0 ? 1 : 0 }}>
-                <PhoneScreenContent src={src} chrome={!!app.syntheticChrome} alt={content.shotAlts[i] ?? app.name} sizes="300px" priority />
+                <PhoneScreenContent src={src} chrome={!!app.syntheticChrome} alt={content.shotAlts[indices[i]] ?? app.name} sizes="300px" priority />
               </div>
             ))}
           </div>
