@@ -8,7 +8,7 @@ import { useIsomorphicLayoutEffect } from "@/hooks/useIsomorphicLayoutEffect";
 import { registerGSAP, gsap } from "@/lib/gsap";
 import { PhoneScreenContent } from "@/components/ui/PhoneFrame";
 import { useAppContent } from "@/lib/useAppContent";
-import { coverShot, getApp } from "@/lib/apps";
+import { shotSrc, getApp } from "@/lib/apps";
 import { scenes } from "@/lib/app-scenes";
 import { gallery } from "@/lib/app-gallery";
 import Cast from "./Cast";
@@ -37,7 +37,7 @@ export default function AppHero({ slug }: { slug: string }) {
   const root = useRef<HTMLDivElement>(null);
 
   const indices = slug === "furly" ? [0, 1, 7] : [0, 1, 2];
-  const shots = indices.map(i => i === 0 ? coverShot(app, locale) : app.shots[i]?.src).filter(Boolean) as string[];
+  const shots = indices.map(i => shotSrc(app, locale, i)).filter(Boolean) as string[];
   const steps = slug === "furly" ? indices.map(i => {
     const [title, text] = gallery.furly.find(stop => stop.shot === i)![locale === "en" ? "en" : "de"];
     return { title, text };

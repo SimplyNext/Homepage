@@ -51,7 +51,7 @@ export type AppData = {
    */
   placeholder?: boolean;
   /** Nur Bildpfade – Alt-Texte kommen aus den Messages (apps.<slug>.shots[i]) */
-  shots: { src: string }[];
+  shots: { src: string; en?: string }[];
   /**
    * Optional: Startbild je Sprache (rohe App-UI, 1080×2640) für Bühne,
    * Startseite und den Kopf der App-Seite. Ohne Angabe gilt `shots[0]`.
@@ -230,15 +230,15 @@ export const apps: AppData[] = [
     hero: "/images/apps/furly/hero.png",
     heroFit: "contain",
     shots: [
-      { src: "/images/apps/furly/01-Heute.png" },
-      { src: "/images/apps/furly/02-Meine-Tiere.png" },
-      { src: "/images/apps/furly/03-Orte.png" },
-      { src: "/images/apps/furly/04-Meldungen.png" },
-      { src: "/images/apps/furly/05-Wissen.png" },
-      { src: "/images/apps/furly/06-Profil.png" },
-      { src: "/images/apps/furly/07-Ratgeber.png" },
-      { src: "/images/apps/furly/08-Rezepte.png" },
-      { src: "/images/apps/furly/09-Rezeptdetail.png" },
+      { src: "/images/apps/furly/01-Heute.png", en: "/images/apps/furly/en/01-Today.png" },
+      { src: "/images/apps/furly/02-Meine-Tiere.png", en: "/images/apps/furly/en/02-My-Pets.png" },
+      { src: "/images/apps/furly/03-Orte.png", en: "/images/apps/furly/en/03-Places.png" },
+      { src: "/images/apps/furly/04-Meldungen.png", en: "/images/apps/furly/en/04-Alerts.png" },
+      { src: "/images/apps/furly/05-Wissen.png", en: "/images/apps/furly/en/05-Knowledge.png" },
+      { src: "/images/apps/furly/06-Profil.png", en: "/images/apps/furly/en/06-Profile.png" },
+      { src: "/images/apps/furly/07-Ratgeber.png", en: "/images/apps/furly/en/07-Guide.png" },
+      { src: "/images/apps/furly/08-Rezepte.png", en: "/images/apps/furly/en/08-Recipes.png" },
+      { src: "/images/apps/furly/09-Rezeptdetail.png", en: "/images/apps/furly/en/09-Recipe-Detail.png" },
     ],
     links: [{ type: "playstore", url: "#" }],
     since: "2026",
@@ -247,7 +247,13 @@ export const apps: AppData[] = [
 
 /** Startbild einer App in der jeweiligen Sprache (siehe `coverShots`). */
 export function coverShot(app: AppData, locale: string): string {
-  return app.coverShots?.[locale as "de" | "en"] ?? app.shots[0].src;
+  return shotSrc(app, locale, 0);
+}
+
+export function shotSrc(app: AppData, locale: string, index: number): string {
+  const cover = index === 0 ? app.coverShots?.[locale as "de" | "en"] : undefined;
+  const shot = app.shots[index];
+  return cover ?? (locale === "en" ? shot?.en : undefined) ?? shot?.src;
 }
 
 export function getApp(slug: string) {

@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { PhoneFrame, PhoneScreenContent } from "@/components/ui/PhoneFrame";
-import { coverShot, type AppData } from "@/lib/apps";
+import { shotSrc, type AppData } from "@/lib/apps";
 import { useAppContent } from "@/lib/useAppContent";
 import { scenes } from "@/lib/app-scenes";
 import { gallery } from "@/lib/app-gallery";
@@ -129,7 +129,7 @@ export default function Rundgang({ app }: { app: AppData }) {
             >
               <PhoneFrame className="h-full w-full" island={!!app.syntheticChrome}>
                 <PhoneScreenContent
-                  src={s.shot === 0 ? coverShot(app, locale) : app.shots[s.shot].src}
+                  src={shotSrc(app, locale, s.shot)}
                   chrome={!!app.syntheticChrome}
                   alt={off === 0 ? `${app.name}: ${s[locale][0]}` : content.shotAlts[s.shot] ?? ""}
                   sizes="300px"
