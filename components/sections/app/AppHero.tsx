@@ -36,10 +36,11 @@ export default function AppHero({ slug }: { slug: string }) {
   const t = useTranslations("szene");
   const root = useRef<HTMLDivElement>(null);
 
-  const indices = slug === "furly" ? [0, 1, 7] : [0, 1, 2];
+  const highlights = slug === "wefixit" ? [0, 6, 10] : slug === "furly" ? [0, 1, 7] : null;
+  const indices = highlights ?? [0, 1, 2];
   const shots = indices.map(i => shotSrc(app, locale, i)).filter(Boolean) as string[];
-  const steps = slug === "furly" ? indices.map(i => {
-    const [title, text] = gallery.furly.find(stop => stop.shot === i)![locale === "en" ? "en" : "de"];
+  const steps = highlights ? highlights.map(i => {
+    const [title, text] = gallery[slug].find(stop => stop.shot === i)![locale === "en" ? "en" : "de"];
     return { title, text };
   }) : content.features.slice(0, shots.length);
 

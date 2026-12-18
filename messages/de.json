@@ -173,7 +173,19 @@
         "premium": ["Pro-Abo: unbegrenzte KI-Diagnosen", "Alle Kostenkategorien & Export-Funktionen", "Lifetime Unlock – einmal zahlen, für immer nutzen"],
         "note": "Kostenlos starten. Bei Bedarf mehr."
       },
-      "shots": ["Fahrzeug-Dashboard", "KI-Mechatroniker Toni", "Diagnose-Menü", "Live-Daten", "Fahrzeugkosten"]
+      "shots": [
+        "Mercedes mit Kilometerstand, Diagnose, nächster Wartung, HU/AU und Fahrzeugkosten",
+        "Zeitplan – Anstehende Wartungen und Pflegetipps auf einen Blick.",
+        "Fehlercodes – Ausgelesene Fehlercodes mit einer kurzen Erklärung ansehen.",
+        "KI-Diagnose – Einen Fehlercode für die KI-Analyse auswählen.",
+        "Live-Daten – Motorlast und Kühlmitteltemperatur verfolgen. Hier siehst du simulierte Werte.",
+        "Chat – Fragen zu Warnleuchten und Fehlercodes stellen.",
+        "Wartung – Ölwechsel, Reifencheck und Hauptuntersuchung nach Fälligkeit sortiert.",
+        "Erinnerungen – Die nächste Wartung nach Datum oder Kilometerstand planen.",
+        "Kosten – Sechs Ausgaben für Tanken, Parken, Reifen und Ölwechsel im Verlauf.",
+        "Jahresverlauf – Monatliche Ausgaben im Jahresverlauf vergleichen.",
+        "Jahresbilanz – Gesamtkosten, Monatsdurchschnitt und Ausgaben pro Kategorie vergleichen."
+      ]
     },
     "nook": {
       "tagline": "Dein KI-Reisebegleiter – ohne Touristenfallen.",

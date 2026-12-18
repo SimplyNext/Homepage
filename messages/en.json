@@ -173,7 +173,19 @@
         "premium": ["Pro subscription: unlimited AI diagnoses", "All cost categories & export features", "Lifetime unlock – pay once, use forever"],
         "note": "Start for free. Upgrade if you need more."
       },
-      "shots": ["Vehicle dashboard", "AI mechanic Toni", "Diagnostics menu", "Live data", "Vehicle costs"]
+      "shots": [
+        "Mercedes with mileage, diagnostics, next service, inspection and vehicle costs",
+        "Timeline – See upcoming service dates and car care tips.",
+        "Fault codes – Review each fault code with a short explanation.",
+        "AI diagnostics – Choose a fault code for AI analysis.",
+        "Live data – Track engine load and coolant temperature. This demo shows simulated readings.",
+        "Chat – Ask about warning lights and fault codes.",
+        "Maintenance – See oil changes, tyre checks and inspections in order of due date.",
+        "Reminders – Schedule the next service by date or mileage.",
+        "Expenses – Review six expenses for fuel, parking, tyres and an oil change.",
+        "Trends – Compare monthly spending across the year.",
+        "Annual summary – Compare total costs, monthly averages and spending by category."
+      ]
     },
     "nook": {
       "tagline": "Your AI travel companion – no tourist traps.",
